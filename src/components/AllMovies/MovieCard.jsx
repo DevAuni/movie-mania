@@ -1,17 +1,33 @@
 import React from 'react'
-import { useFavourite } from '../context/FavouriteContext';
+import { useFavourite } from '../../context/FavouriteContext';
 
 const MovieCard = ({ movie }) => {
     const { favourites, handleFavourite } = useFavourite();
-    const isFavourite = favourites.some(fav => String(fav.movie_id) === String(movie.id));
-    const movieData = {
-        movie_id: movie.id,
-        poster_url: movie.poster_path ? `https://image.tmdb.org/t/p/w500/${movie.poster_path}` : 'no-movie.png',
-        title: movie.title,
-        rating: movie.vote_average ? movie.vote_average.toFixed(1) : "N/A",
-        language: movie.original_language ? movie.original_language : "N/A",
-        release_date: movie.release_date ? movie.release_date.split('-')[0] : "N/A",
+    let isFavourite = favourites.some(fav => String(fav.movie_id) === String(movie.id));
+    let movieData = {};
+    if (!movie.movie_id) {
+        movieData = {
+            movie_id: movie.id,
+            poster_url: movie.poster_path ? `https://image.tmdb.org/t/p/w500/${movie.poster_path}` : 'no-movie.png',
+            title: movie.title,
+            rating: movie.vote_average ? movie.vote_average.toFixed(1) : "N/A",
+            language: movie.original_language ? movie.original_language : "N/A",
+            release_date: movie.release_date ? movie.release_date.split('-')[0] : "N/A",
+        }
     }
+    else{
+        
+        movieData = {
+            movie_id: movie.movie_id,
+            poster_url: movie.poster_url ? `https://image.tmdb.org/t/p/w500/${movie.poster_url}` : 'no-movie.png',
+            title: movie.movie_title,
+            rating: movie.movie_rating ? movie.movie_rating: "N/A",
+            language: movie.movie_language ? movie.movie_language : "N/A",
+            release_date: movie.movie_release ? movie.movie_release.split('-')[0] : "N/A",
+        }
+        isFavourite=true;
+    }
+
 
     return (
         <div className='movie-card'>

@@ -1,7 +1,9 @@
 import React from 'react'
 import searchIcon from '/search.svg'
+import { useSearchContext } from '../../context/SearchContext';
 
-const Search = ({ searchItem, setSearchItem }) => {
+const Search = () => {
+    const { searchItem, setSearchItem } = useSearchContext();
     return (
         <div className='search'>
             <div>

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import Search from './components/Search'
-import MovieList from './components/MovieList'
+import Search from './components/AllMovies/Search'
+import MovieList from './components/AllMovies/MovieList'
 import { fetchTrendingMovies } from './services/searchHistory'
-import TrendingMovies from './components/TrendingMovies'
+import TrendingMovies from './components/AllMovies/TrendingMovies'
 import { FavouriteProvider } from './context/FavouriteContext'
+import { Header } from './components/Header/Header'
 
 const App = () => {
   const [searchItem, setSearchItem] = useState('');
@@ -29,13 +30,9 @@ const App = () => {
       <main>
         <div className='pattern' />
         <div className='wrapper'>
-          <header>
-            <img src="/hero.png" alt="Hero Banner" />
-            <h1>Find <span className='text-gradient'>Movies</span> You'll Enjoy Without Any Hassle</h1>
-          </header>
+          <Header/>
           <Search searchItem={searchItem} setSearchItem={setSearchItem} />
           <TrendingMovies trendingMovies={trendingMovies} />
-          <h2>All Movies</h2>
           <MovieList searchItem={searchItem} />
         </div>
       </main>

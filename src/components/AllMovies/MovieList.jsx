@@ -1,10 +1,12 @@
-import fetchMovies from "../services/tmdb";
+import fetchMovies from "../../services/tmdb";
 import React, { useEffect, useState } from 'react';
-import Spinner from "./Spinner";
+import Spinner from "../Spinner";
 import MovieCard from "./MovieCard";
-import { trackSearch } from "../services/searchHistory";
+import { trackSearch } from "../../services/searchHistory";
+import { useSearchContext } from "../../context/SearchContext";
 
-const MovieList = ({ searchItem }) => {
+const MovieList = () => {
+    const { searchItem } = useSearchContext();
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
     const [favourite, setFavourite] = useState(false);
@@ -36,21 +38,23 @@ const MovieList = ({ searchItem }) => {
     }, [searchItem]);
 
     return (
-        <section className="all-movies min-h-[500px]">
-            {
-                loading ? (
-                    <Spinner />
-                ) :
-                    error ? (<p className="text-red-500">{error}</p>) : (
-                        <ul>
-                            {movies.map((movie) => (
-                                <MovieCard key={movie.id} movie={movie}  />
-                            ))}
+        <>
+            <section className="all-movies min-h-[500px]">
+                {
+                    loading ? (
+                        <Spinner />
+                    ) :
+                        error ? (<p className="text-red-500">{error}</p>) : (
+                            <ul>
+                                {movies.map((movie) => (
+                                    <MovieCard key={movie.id} movie={movie} />
+                                ))}
 
-                        </ul>
-                    )
-            }
-        </section>
+                            </ul>
+                        )
+                }
+            </section>
+        </>
     );
 
 }
