@@ -1,16 +1,34 @@
-# React + Vite
+# Movie Mania
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie discovery web app built with **React, Vite, Tailwind CSS and Appwrite**, using data from [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
-Currently, two official plugins are available:
+## Features
+- **Search**: find any movie by title, with popular movies shown by default.
+- **Trending searches**: the most-searched movies are tracked in Appwrite and shown at the top.
+- **Favourites**: save movies to a favourites list that is stored in Appwrite.
+- **Routing**: separate pages for all movies and favourites, built with React Router.
+- **State management**: search and favourites are shared through the React Context API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech stack
+React 19 · Vite · Tailwind CSS 4 · React Router 7 · Appwrite · TMDB API
 
-## React Compiler
+## Getting started
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env` file in the project root:
+   ```env
+   VITE_TMDB_TOKEN=your_tmdb_read_access_token
+   VITE_APPWRITE_PROJECT_ID=your_project_id
+   VITE_APPWRITE_DATABASE_ID=your_database_id
+   VITE_APPWRITE_COLLECTION_ID=your_search_collection_id
+   VITE_APPWRITE_FAVOURITES_COLLECTION_ID=your_favourites_collection_id
+   ```
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Acknowledgements
+The idea for this project came from a JavaScript Mastery tutorial. I extended it with favourites, routing and Context-based state.
